@@ -41,7 +41,8 @@ app.get('/api/clinics/:slug', async (req, res) => {
 const result = await pool.query(
   `SELECT id, slug, name, doctor_name, avg_consult_seconds,
           is_doctor_active, session_started_at,
-          is_on_break, break_message, break_ends_at
+          is_on_break, break_started_at, break_frozen_remaining_seconds,
+          break_message, break_ends_at
    FROM clinics
    WHERE slug = $1 AND is_active = true`,
   [slug]
