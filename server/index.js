@@ -38,13 +38,14 @@ app.get('/api/health/db', async (req, res) => {
 // Public clinic info endpoint
 app.get('/api/clinics/:slug', async (req, res) => {
   const { slug } = req.params;
-  const result = await pool.query(
-    `SELECT id, slug, name, doctor_name, avg_consult_seconds,
-            is_on_break, break_message, break_ends_at
-     FROM clinics
-     WHERE slug = $1 AND is_active = true`,
-    [slug]
-  );
+const result = await pool.query(
+  `SELECT id, slug, name, doctor_name, avg_consult_seconds,
+          is_doctor_active, session_started_at,
+          is_on_break, break_message, break_ends_at
+   FROM clinics
+   WHERE slug = $1 AND is_active = true`,
+  [slug]
+);
 
   if (result.rowCount === 0) {
     return res.status(404).json({ error: 'Clinic not found' });
